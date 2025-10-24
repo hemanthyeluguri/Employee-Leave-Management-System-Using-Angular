@@ -6,5 +6,12 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'elms';
+   currentView = 'dashboard';
+
+  ngOnInit() {
+    // Listen for navigation events
+    document.addEventListener('viewChange', (event: any) => {
+      this.currentView = event.detail;
+    });
+  }
 }

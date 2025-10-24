@@ -1,0 +1,76 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Employee Dashboard</h1>
+    <div class="employee-info">
+      <h2>Welcome, {{ currentEmployee.name }}</h2>
+      <p>{{ currentEmployee.department }} - {{ currentEmployee.position }}</p>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="leave-balance-section">
+      <h3>Leave Balance</h3>
+      <div class="balance-cards">
+        <div class="balance-card annual">
+          <div class="balance-type">Annual Leave</div>
+          <div class="balance-numbers">
+            <span class="remaining">{{ leaveBalance.annualLeave - leaveBalance.usedAnnual }}</span>
+            <span class="total">/ {{ leaveBalance.annualLeave }}</span>
+          </div>
+          <div class="balance-used">{{ leaveBalance.usedAnnual }} used</div>
+        </div>
+        
+        <div class="balance-card sick">
+          <div class="balance-type">Sick Leave</div>
+          <div class="balance-numbers">
+            <span class="remaining">{{ leaveBalance.sickLeave - leaveBalance.usedSick }}</span>
+            <span class="total">/ {{ leaveBalance.sickLeave }}</span>
+          </div>
+          <div class="balance-used">{{ leaveBalance.usedSick }} used</div>
+        </div>
+        
+        <div class="balance-card personal">
+          <div class="balance-type">Personal Leave</div>
+          <div class="balance-numbers">
+            <span class="remaining">{{ leaveBalance.personalLeave - leaveBalance.usedPersonal }}</span>
+            <span class="total">/ {{ leaveBalance.personalLeave }}</span>
+          </div>
+          <div class="balance-used">{{ leaveBalance.usedPersonal }} used</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recent-requests-section">
+      <h3>Recent Leave Requests</h3>
+      <div class="requests-table">
+        <div class="table-header">
+          <div class="col-type">Type</div>
+          <div class="col-dates">Dates</div>
+          <div class="col-days">Days</div>
+          <div class="col-status">Status</div>
+        </div>
+        
+        <div *ngFor="let request of recentRequests" class="table-row">
+          <div class="col-type">
+            <span class="leave-type" [class]="request.leaveType">
+              {{ request.leaveType | titlecase }}
+            </span>
+          </div>
+          <div class="col-dates">
+            {{ request.startDate | date:'MMM d' }} - {{ request.endDate | date:'MMM d, y' }}
+          </div>
+          <div class="col-days">{{ request.days }}</div>
+          <div class="col-status">
+            <span class="status-badge" [class]="request.status">
+              {{ request.status | titlecase }}
+            </span>
+          </div>
+        </div>
+        
+        <div *ngIf="recentRequests.length === 0" class="no-requests">
+          No leave requests found
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

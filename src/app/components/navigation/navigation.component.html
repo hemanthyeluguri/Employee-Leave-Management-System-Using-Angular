@@ -1,0 +1,30 @@
+<nav class="navigation">
+      <div class="nav-brand">
+        <h2>LeaveMS</h2>
+      </div>
+      
+      <div class="nav-links">
+        <button 
+          class="nav-link"
+          [class.active]="activeView === 'dashboard'"
+          (click)="setActiveView('dashboard')">
+          Dashboard
+        </button>
+        <button 
+          class="nav-link"
+          [class.active]="activeView === 'request'"
+          (click)="setActiveView('request')">
+          Request Leave
+        </button>
+        <button 
+          class="nav-link"
+          [class.active]="activeView === 'admin'"
+          (click)="setActiveView('admin')">
+          Admin Panel
+        </button>
+      </div>
+      
+      <div class="nav-user">
+        <span class="user-info">John Smith</span>
+      </div>
+    </nav>
